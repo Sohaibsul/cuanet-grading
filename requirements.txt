@@ -1,0 +1,12 @@
+# Tested with Python 3.12 on one NVIDIA RTX 4000 Ada (20 GB), CUDA 12.1
+torch==2.5.1
+torchvision
+timm==1.0.30
+numpy
+scipy
+scikit-learn
+pandas
+pillow
+matplotlib
+transformers   # only for the foundation-model token encoders (Paper 1)
+huggingface_hub  # to download the weights
