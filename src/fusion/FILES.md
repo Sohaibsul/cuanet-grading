@@ -1,0 +1,9 @@
+# Files in `src/fusion/`
+
+| File | What it does (from its header) |
+|---|---|
+| `ablation_c.py` | Stage C Amendment 18 (2026-10-27): evidence ablation and official-test rows for the v11 headline (image cnnv10_ens2, evidence v8ens6). (1) Feature-group ablation: M2 (image + evidence) refitted on DDR validation with one evidence group removed, and with one group only: MA (9), HE (9), EX (5), SE (5), uncertainty (_u_ / _conf, 12), vessel (4). Same fitting as fusion_v8.py (F6.cv_lambda / fit / pred |
+| `fusion_v6.py` | Stage C v6: DR grading on DDR = image branch (CNN grade probabilities) + Stage B lesion evidence, fitted on the VALIDATION split (stacking) and evaluated once on the test split. |
+| `fusion_v8.py` | Stage C v8 (2026-10-22): DR grading on DDR with proposal-scope data only (DDR image branch WITHOUT FGADR) + uncertainty- and vessel-aware lesion evidence from the Stage B v8 ensemble (evidence_v8.py) + uncertainty-aware selective prediction. All fitting on the DDR VALIDATION split (as fusion_v6; same helpers, same leakage exclusions), one evaluation on test. Models: M1 image (calibrated) / M2 imag |
+| `selective_c.py` | Stage C uncertainty (proposal promise; 2026-10-22): selective prediction for the grading model that uses the PBR lesion evidence (M2 = ConvNeXt-S 768 log-probabilities + PBR lesion evidence, fit on DDR validation only, fusion_v6 code). Confidence = top-class probability; the least confident test images are referred to a clinician. Reports QWK / accuracy / grade-1 sensitivity at coverage 100 / 90 / |
+| `stagec_extra.py` | Paper 2 extra Stage C tables from saved predictions (v11 headline: image cnnv10_ens2 + evidence v8ens6). Reproduces ablation_c.py fitting (fusion_v6 helpers, copied) and reports, on the official DDR test (3759) and leakage-free (3630): per-grade sensitivity / precision / F1, confusion matrices, macro-F1, ECE, AURC, referral at several coverages, referable AUROC, bootstrap CIs. Read-only on the pro |
