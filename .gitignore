@@ -1,0 +1,15 @@
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+__pycache__/
+*.pyc
+/data/
+/runs/
+/checkpoints/
+*.log
+*.aux
+*.bbl
+*.blg
+*.out
