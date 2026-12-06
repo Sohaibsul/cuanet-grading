@@ -58,3 +58,6 @@ Paired bootstrap (2,000 resamples, seed 0); a 95 % interval that excludes zero i
 - Research code: each script is one experiment and records its purpose, inputs and outputs in its header (see `FILES.md` in each folder).
 - Absolute paths: see `docs/PATHS.md` and `tools/set_paths.py`.
 - Status: private until the paper is published; all rights reserved.
+
+## Contact
+Sohaib Sulman, Department of Data Science and Artificial Intelligence, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan. Email: i248068@isb.nu.edu.pk
