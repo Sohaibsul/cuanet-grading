@@ -1,0 +1,37 @@
+{
+ "0": {
+  "name": "20170428083858242.jpg",
+  "index": 1689,
+  "note": "auto",
+  "n_pool": 1707
+ },
+ "1": {
+  "name": "007-3158-100.jpg",
+  "index": 94,
+  "note": "auto",
+  "n_pool": 45
+ },
+ "2": {
+  "name": "20170612085653906.jpg",
+  "index": 3261,
+  "note": "auto",
+  "n_pool": 529
+ },
+ "3": {
+  "name": "007-6003-300.jpg",
+  "index": 175,
+  "note": "auto",
+  "n_pool": 2
+ },
+ "4": {
+  "name": "007-6968-400.jpg",
+  "index": 423,
+  "note": "auto",
+  "n_pool": 183
+ },
+ "4_replacement": {
+  "name": "007-6992-400.jpg",
+  "index": 447,
+  "draws": 1
+ }
+}
