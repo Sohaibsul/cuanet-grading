@@ -45,6 +45,15 @@ raises QWK on the rest to 0.951. External zero-shot: Messidor-2 and IDRiD (domai
 - Messidor-2 (Decenciere et al., Image Anal. Stereol. 2014, doi:10.5566/ias.1155) with the adjudicated grades of Krause et al. (Ophthalmology 2018, doi:10.1016/j.ophtha.2018.01.034)
 - IDRiD (Porwal et al., Data 2018, doi:10.3390/data3030025): A. Segmentation (81 images) and B. Disease Grading
 
+## Data splits
+
+The DDR grading test sets are in `splits/`:
+
+- `ddr_test_leakfree.txt`: the 3,630 leakage-free test images used for all internal results.
+- `ddr_test_duplicates.txt`: the 3 official test images that duplicate training or validation images.
+
+The leakage-free set is the 3,759 gradable official test images minus the images of the DDR lesion-segmentation train and valid folders (126 test images were used to train or select the lesion module) and minus the 3 duplicates. Fusion fitting on DDR validation excludes the same images. Messidor-2 and IDRiD grading use all gradable images of their official test sets.
+
 ## Trained weights
 All final weights (and the weights of the reproduced methods) are in the private Hugging Face model repository
 **[sohaibsulman/cuanet-grading](https://huggingface.co/sohaibsulman/cuanet-grading)**. The full list with one line per file is in [`WEIGHTS.md`](WEIGHTS.md).
