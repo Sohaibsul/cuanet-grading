@@ -27,7 +27,7 @@ def lane(ax, y, h, color, title, tag):
 def main():
     W, H = 170, 84; f, ax = canvas(W, H)
     ax.add_patch(Rectangle((0, H - 6.2), 1.0, 4.6, fc=CF, ec='none'))
-    ax.text(2.2, H - 3.9, 'Paper 3', fontsize=12.5, weight='bold', color=CF, va='center')
+    ax.text(2.2, H - 3.9, 'This work', fontsize=12.5, weight='bold', color=CF, va='center')
     ax.text(18, H - 3.9, 'DR grading by fusing image, lesion and OCT-derived evidence from one colour fundus photograph', fontsize=9.5, color=INK, va='center')
     # input
     img(ax, crop(A['img']), 3, 37, 24, 24, ec=CF, lw=1.2, cap='colour fundus image')
@@ -42,7 +42,7 @@ def main():
     ax.text(103, 67, 'grade\nprobabilities p', fontsize=6.2, color=INK, va='center', linespacing=1.3)
     arrow(ax, (64, 67), (72, 67), c=CI)
     # lane B: lesion evidence
-    lane(ax, 41.5, 15, CL, 'B · lesion evidence', 'frozen module, Paper 2')
+    lane(ax, 41.5, 15, CL, 'B · lesion evidence', 'frozen lesion module')
     pill(ax, 34, 44, 30, 7, 'lesion segmentation MA · HE · EX · SE\n3 seeds + vessel network', CL, fs=6.0)
     ev = A['ev'].astype(np.float32); evn = np.argsort(np.argsort(ev)) / max(len(ev) - 1, 1); x0, x1 = 72, 104; u = (x1 - x0) / 44
     ax.imshow(evn[None, :], extent=(x0, x1, 47, 50), cmap='RdPu', aspect='auto', zorder=3)
@@ -52,7 +52,7 @@ def main():
     ax.text((x0 + x1) / 2, 51.2, '44 lesion features', ha='center', fontsize=6.2, color=INK)
     arrow(ax, (64, 47.5), (72, 47.5), c=CL)
     # lane C: OCT transfer
-    lane(ax, 22, 15, CO, 'C · OCT-derived evidence', 'frozen module, Paper 1')
+    lane(ax, 22, 15, CO, 'C · OCT-derived evidence', 'frozen FundusThick module')
     pill(ax, 34, 24.5, 21, 7, 'central 30°, red channel\nIR intensity matching', CO, fs=5.9)
     img(ax, A['ir'], 58, 24, 8, 8, cmap='gray', ec=CO)
     pill(ax, 69, 25, 15, 6, 'FundusThick\n5 fold models', CO, fs=6.0)

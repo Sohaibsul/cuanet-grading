@@ -872,3 +872,48 @@ Code: code/stage_c/te2_calibration.py -> results/stage_c/TE2_calibration.json, p
 RESULT T-E2 (read after computing): ECE (15 bins) M1 3.4% [2.8, 4.4], M2 4.9% [4.1, 6.0], M2+OCT 4.6% [3.8, 5.7]; class-wise ECE 2.9 / 3.8 /
   3.7%. Differences vs M1 significant: M2 +1.5 [+0.8, +2.2], M2+OCT +1.2 [+0.5, +1.9] points -> the evidence slightly WORSENS calibration
   (all ECE < 5%). Reported in the thesis.
+
+## 2026-12-09 — P1-E8 PRE-REGISTRATION (before any OEFI FundusThick feature is computed): OEFI DME, zero-shot
+Question: does the frozen OCT-supervised FundusThick network (colour -> IR-like, red) carry DME signal on an independent public set whose
+DME labels are given per eye by retina specialists and are supported by OCT?
+Data: OEFI (Hughes-Cano et al. 2024, Comput Biol Med 170:107979; github Traslational-Visual-Health-Laboratory/OCT-AND-EYE-FUNDUS-DATASET,
+cloned 2026-12-09 to data/oefi/repo). 1,548 colour fundus images (1,174 patients), DME 1,053 / no DME 495. 414 eyes (217 patients) also have
+a macular OCT B-scan; on these eyes the fundus and OCT DME labels agree in 414/414 (51 DME). Acquisition dates are not given.
+Nothing is fitted, tuned or calibrated on OEFI. Model / preprocessing: exactly P1-E7 (v7 odf_ebrx 5 fold models, ft_channel.py, central 30 deg,
+intensity matched to OLIVES IR), channel RED. Green is run only as a sensitivity check.
+PRIMARY: the 414 OCT-paired eyes; eye score = mean ft_cst over that eye's fundus images; AUROC(eye score, eye DME), 95% CI by patient
+bootstrap (2000, seed 0).
+SECONDARY: (a) all 1,548 images, image-level AUROC(ft_cst, DME), patient bootstrap; (b) logistic on the 8 ft features fitted on the 413
+IDRiD-train images exactly as P1-E6/E7, applied unchanged to the primary eyes (eye mean of probabilities); (c) green ft_cst on the primary eyes.
+Reading rule fixed now: CI lower bound > 0.5 = "DME signal transfers"; otherwise "no evidence of transfer". Reported in thesis/Paper 1 either way.
+Caveats fixed now: OEFI DME prevalence is high (68% of images); OCT is single B-scans without a micrometre scale, so no thickness agreement is
+computed. Code: code/stage_a_dme/p1e8_oefi_dme.py -> results/stage_a_dme/P1-E8_oefi_dme.txt.
+RESULT P1-E8 (read after the entry; results/stage_a_dme/P1-E8_oefi_dme.txt):
+  PRIMARY 414 OCT-paired eyes (51 DME, 217 patients): red ft_cst AUROC 0.595 [0.497, 0.685] -> CI includes 0.5: NO EVIDENCE OF TRANSFER.
+  (a) all 1,548 images: 0.435 [0.401, 0.469] (below chance). (b) logistic 8 ft: 0.573 [0.457, 0.681]. (c) green: 0.606 [0.519, 0.690].
+  Mean predicted CST on primary eyes: DME 319.6 vs no DME 313.6 um. Reported as a negative external result; no post-hoc change is made.
+
+## 2026-12-09 — P1-E9 PRE-REGISTRATION (second round, planned AFTER P1-E6/E7/E8 results were seen): colour -> IR preprocessing
+Motivation: P1-E8 (OEFI) gave no evidence of transfer, and a DDR example showed that the image-centre crop is not centred on the fovea, while
+the CST is read at the map centre. This is a follow-up round; IDRiD-test, Messidor-2 and OEFI were already scored once with the original
+preprocessing, so these new test numbers are weaker evidence and will be labelled "second round" in the thesis/papers.
+Model unchanged (v7 odf_ebrx 5 folds, red channel). Code: code/stage_a_dme/ft_variant.py (copy of ft_channel.py).
+Candidates (4): crop {centre (original), fovea} x intensity {meanstd (original), hist}.
+  fovea = darkest point of the blurred green channel within 0.3 retina diameters of the retina centre (fixed now; visually checked on 10
+  IDRiD-train images only); the 30-degree crop is centred there. hist = quantile mapping to the pooled OLIVES IR reference intensities.
+SELECTION (validation only): AUROC(ft_cst, DME grade >= 1) on the 413 IDRiD-train images. The candidate with the highest AUROC is chosen;
+the original (centre, meanstd; 0.58 in P1-E6) wins ties within 0.005.
+TEST (once, chosen candidate only, ft_cst AUROC): IDRiD-test (103), Messidor-2 (1,744 gradable, 151 DME), OEFI primary 414 eyes (51 DME),
+same CIs as P1-E6/E7/E8. If the original wins selection, no test is re-run and the round is reported as "no better preprocessing found".
+Reading rule: CI lower bound > 0.5 = transfer; the comparison with round 1 is descriptive only.
+Code: code/stage_a_dme/p1e9_select.py, p1e9_test.py -> results/stage_a_dme/P1-E9_*.txt.
+SELECTION P1-E9 (IDRiD-train 413, read after the entry; results/stage_a_dme/P1-E9_select.txt): centre/meanstd 0.575 (reproduces round 1
+exactly), centre/hist 0.578, fovea/meanstd 0.618, fovea/hist 0.632 -> CHOSEN fovea + hist. Now tested once (code p1e9_test.py).
+RESULT P1-E9 (read after the entry; results/stage_a_dme/P1-E9_test.txt), chosen fovea+hist vs round 1:
+  IDRiD-test 0.566 [0.446, 0.676] (r1 0.656); Messidor-2 0.537 [0.485, 0.586] (r1 0.655); OEFI primary 0.548 [0.453, 0.645] (r1 0.595).
+  -> No transfer on any test set; the validation gain (0.575 -> 0.632 on IDRiD-train) did not generalise. Round-1 preprocessing stays
+  in the pipeline and in Stage C. Reported as a negative second round. (OEFI all-images 0.632 vs r1 0.435 is secondary, mixed.)
+
+## 9 Dec 2026, post-hoc reporting (no new model fitting)
+- P1 CST R^2 (1-SSE/SST), out of fold, calibrated CST, 759 visits, patient bootstrap 2000 seed 0: FundusThick (15) 0.574 [0.430, 0.671]; single 0.530; Ebrahimi single 0.488; DeepRT 0.179; FundusThick+ 0.625. Script stage_a/code/eval_r2_p1.py, output stage_a/results/R2_P1.md. For orientation vs Sukei 2024 (OLIVES fundus, hold-out, R^2 0.286); splits differ.
+- Paper 1: DDR grading paragraph and table moved out (reported only in Paper 3); OEFI (P1-E8) and second round (P1-E9) added to the colour-transfer section.
