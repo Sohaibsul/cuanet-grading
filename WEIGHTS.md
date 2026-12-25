@@ -1,10 +1,10 @@
-# Weights (sohaibsulman/cuanet-grading, private Hugging Face model repository)
+# Weights (sohaibsulman/cuanet-grading, Hugging Face model repository)
 
 https://huggingface.co/sohaibsulman/cuanet-grading
 
 Weights only (optimizer states removed), PyTorch `torch.load(path, map_location="cpu")` -> state dict (`*.pt`), or a folder for the aligned encoder.
 
-Download everything: `huggingface-cli download sohaibsulman/cuanet-grading --local-dir weights/` (log in first; the repository is private).
+Download everything: `huggingface-cli download sohaibsulman/cuanet-grading --local-dir weights/`.
 
 | File | What it is |
 |---|---|

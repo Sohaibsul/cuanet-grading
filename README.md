@@ -1,16 +1,13 @@
-# Evidence-fused DR grading: image, lesion and OCT-derived evidence from one colour fundus photograph (Paper 3 / Stage C of CUA-Net, with the end-to-end pipeline)
+# Evidence-fused DR grading: image, lesion and OCT-derived evidence from one colour fundus photograph
 
-> Research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
-> (Sohaib Sulman, FAST-NUCES Islamabad; supervisor Dr. Akhtar Jamil, co-supervisor Mr. Atif Saeed). Part of three repositories:
-> `fundusthick` (Paper 1, Stage A), `posh-net` (Paper 2, Stage B), `cuanet-grading` (Paper 3, Stage C and the end-to-end pipeline).
+> Code, results and protocol of the paper *Evidence-Fused Diabetic Retinopathy Grading: Combining Image, Lesion and OCT-Derived Features from a Single Colour Fundus Photograph* (Sohaib Sulman, Akhtar Jamil, Muhammad Atif Saeed, Alaa Ali Hameed, Roland Aydin).
 
 ## What this repository is
 A DR grader that adds **explicit evidence**, computed from the same colour photograph, to an image-level classifier:
 a ConvNeXt-S image branch gives grade probabilities; a **frozen lesion module** (6 SegFormer-based networks with the point-based MA
-head + a vessel network) gives **44 lesion features**; **FundusThick** (Paper 1) applied to the red channel gives **8 OCT-derived
+head + a vessel network) gives **44 lesion features**; **FundusThick** applied to the red channel gives **8 OCT-derived
 features**. A multinomial logistic fusion (<= 266 parameters, fitted on DDR validation only) combines them, and the 20 % least
-confident images are referred. It is Stage C of the CUA-Net thesis and Paper 3, and this repository also holds the
-**end-to-end single-image pipeline** of the thesis.
+confident images are referred.
 
 Main results (DDR, 3,630 leakage-free test images): lesion evidence raises mild-DR sensitivity from 58.3 % to 73.0 % at unchanged QWK;
 the full model (M2+OCT) reaches QWK 0.897 on the official DDR test set (best published on the same images: 0.861); referring 20 %
@@ -59,7 +56,7 @@ All final weights (and the weights of the reproduced methods) are in the private
 **[sohaibsulman/cuanet-grading](https://huggingface.co/sohaibsulman/cuanet-grading)**. The full list with one line per file is in [`WEIGHTS.md`](WEIGHTS.md).
 
 ## Protocol
-Every experiment was registered in `docs/protocol_log.md` (dated entry: data, model, metric and decision rule) **before** its test
+Every experiment was registered in `docs/protocol.md` (dated entry: data, model, metric and decision rule) **before** its test
 result was read; choices were made on validation data only, test sets were scored once, and results are reported whatever their sign.
 Paired bootstrap (2,000 resamples, seed 0); a 95 % interval that excludes zero is called significant.
 
