@@ -27,7 +27,7 @@ raises QWK on the rest to 0.951. External zero-shot: Messidor-2 and IDRiD (domai
 | `src/analysis/` | calibration (`te2_calibration.py`: reliability diagram, ECE), seeds, robustness |
 | `src/negative_results/` | lesion-guided attention grader (tested, not adopted) |
 | `pipeline/` | **`cuanet_pipeline_v10.py`: one colour fundus image in -> lesion maps with boxes, thickness map, grade, referral**; figure scripts |
-| `paper/` | LaTeX source of Paper 3 and figures |
+| `tools/figures/` | Figure and table scripts of the paper (the manuscript is added after publication) |
 | `results/` | `P3-E8_final_tables.json` (all numbers of the paper tables), external tests, calibration |
 | `docs/` | `protocol_log.md`, `PATHS.md` |
 
