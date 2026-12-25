@@ -1,6 +1,6 @@
 # Evidence-fused DR grading: image, lesion and OCT-derived evidence from one colour fundus photograph (Paper 3 / Stage C of CUA-Net, with the end-to-end pipeline)
 
-> Private research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
+> Research repository of the MS thesis *CUA-Net: A Clinically Guided Uncertainty-Aware Network for Multimodal DR Segmentation*
 > (Sohaib Sulman, FAST-NUCES Islamabad; supervisor Dr. Akhtar Jamil, co-supervisor Mr. Atif Saeed). Part of three repositories:
 > `fundusthick` (Paper 1, Stage A), `posh-net` (Paper 2, Stage B), `cuanet-grading` (Paper 3, Stage C and the end-to-end pipeline).
 
@@ -41,9 +41,9 @@ raises QWK on the rest to 0.951. External zero-shot: Messidor-2 and IDRiD (domai
    It needs the weights below (image branch, lesion module, fusion) and the FundusThick-Base weights of the `fundusthick` repository.
 
 ## Datasets (public; download from the official sources described in these papers)
-- DDR (Li et al., Inf. Sci. 2019, doi:10.1016/j.ins.2019.06.011): lesion segmentation (757 images) and DR grading
-- Messidor-2 (Decenciere et al., Image Anal. Stereol. 2014, doi:10.5566/ias.1155) with the adjudicated grades of Krause et al. (Ophthalmology 2018, doi:10.1016/j.ophtha.2018.01.034)
-- IDRiD (Porwal et al., Data 2018, doi:10.3390/data3030025): A. Segmentation (81 images) and B. Disease Grading
+- DDR (Li, Inf. Sci. 2019, doi:10.1016/j.ins.2019.06.011): lesion segmentation (757 images) and DR grading
+- Messidor-2 (Decenciere, Image Anal. Stereol. 2014, doi:10.5566/ias.1155) with the adjudicated grades of Krause (Ophthalmology 2018, doi:10.1016/j.ophtha.2018.01.034)
+- IDRiD (Porwal, Data 2018, doi:10.3390/data3030025): A. Segmentation (81 images) and B. Disease Grading
 
 ## Data splits
 
@@ -66,7 +66,7 @@ Paired bootstrap (2,000 resamples, seed 0); a 95 % interval that excludes zero i
 ## Notes
 - Research code: each script is one experiment and records its purpose, inputs and outputs in its header (see `FILES.md` in each folder).
 - Absolute paths: see `docs/PATHS.md` and `tools/set_paths.py`.
-- Status: private until the paper is published; all rights reserved.
+- Status: research code accompanying the papers; all rights reserved.
 
 ## Contact
 Sohaib Sulman, Department of Data Science and Artificial Intelligence, National University of Computer and Emerging Sciences (FAST-NUCES), Islamabad, Pakistan. Email: i248068@isb.nu.edu.pk
